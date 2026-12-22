@@ -73,10 +73,9 @@ async def fetch_hn_frontpage() -> list[dict[str, Any]]:
         html = response.text
 
     items = []
+    # Simple pattern that matches HN's current HTML structure
     story_pattern = re.compile(
-        r'<tr class="athing"[^>]*>.*?'
-        r'<span class="titleline">\s*'
-        r'<a href="([^"]+)"[^>]*>([^<]+)</a>',
+        r'class="titleline".*?<a href="([^"]+)"[^>]*>([^<]+)</a>',
         re.DOTALL,
     )
     for match in story_pattern.finditer(html):
