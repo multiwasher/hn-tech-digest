@@ -189,7 +189,7 @@ async def send_gmail_digest(
     recipient: str,
     items: list[dict[str, Any]],
     client: ConnectorClient = Depends(gmail),
-) -> None:
+) -> dict[str, Any]:
     """Send the digest email with audio attachments via Gmail."""
     html_parts = [
         "<html><body>",
