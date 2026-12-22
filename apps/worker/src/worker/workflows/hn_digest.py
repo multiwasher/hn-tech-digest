@@ -168,7 +168,7 @@ Summary:"""
 async def generate_audio(summary: str, voice_id: str) -> tuple[str, str]:
     """Generate podcast-style audio from summary text using Mistral TTS."""
     client = get_mistral_client()
-    response = await client.audio.speech.complete(
+    response = client.audio.speech.complete(
         model="voxtral-mini-tts-3-0",
         input=summary,
         voice_id=voice_id,
